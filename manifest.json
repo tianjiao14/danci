@@ -1,0 +1,26 @@
+{
+  "id": "./word-arena-v9.html",
+  "name": "单词争霸 WORD ARENA",
+  "short_name": "单词争霸",
+  "description": "中小学英语单词对战与闯关游戏",
+  "start_url": "./word-arena-v9.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060918",
+  "theme_color": "#060918",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
