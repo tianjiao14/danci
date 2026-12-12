@@ -160,20 +160,21 @@
       display: flex; align-items: center; justify-content: space-between;
       min-height: 132px; overflow: hidden;
     }
-    .showcase-info { z-index: 2; max-width: 62%; text-align: left; }
-    .showcase-tag { font-size: 13px; font-weight: 900; font-style: italic; color: var(--sc-color); letter-spacing: 1px; }
-    .showcase-name-row { display: flex; align-items: baseline; gap: 8px; margin: 2px 0; }
-    .showcase-zh { font-size: 36px; font-weight: 900; line-height: 1.05; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,0.7); }
-    .showcase-en { font-size: 16px; font-weight: 900; font-style: italic; color: rgba(255,255,255,0.85); }
-    .showcase-role { font-size: 14px; font-weight: 800; color: #dbe3ff; margin-bottom: 4px; }
-    .showcase-quote { font-size: 12px; color: var(--text-dim); margin-bottom: 8px; }
+    .showcase-info { position: relative; z-index: 2; max-width: calc(100% - 145px); text-align: left; }
+    .showcase-tag { font-size: 12px; font-weight: 900; font-style: italic; color: var(--sc-color); letter-spacing: 1px; }
+    .showcase-name-row { display: flex; align-items: baseline; gap: 8px; margin: 2px 0; flex-wrap: wrap; }
+    .showcase-zh { font-size: 34px; font-weight: 900; line-height: 1.05; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,0.7); }
+    .showcase-en { font-size: 15px; font-weight: 900; font-style: italic; color: rgba(255,255,255,0.85); }
+    .showcase-role { font-size: 13px; font-weight: 800; color: #dbe3ff; margin-bottom: 3px; }
+    .showcase-quote { font-size: 12px; color: var(--text-dim); margin-bottom: 6px; }
     .showcase-skill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 900;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px;
+      padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; line-height: 1.35;
       background: rgba(255, 210, 63, 0.16); border: 1px solid rgba(255, 210, 63, 0.45); color: var(--gold);
     }
     .showcase-skill b {
-      background: var(--gold); color: #1c1200; padding: 1px 5px; border-radius: 4px; font-size: 11px;
+      background: var(--gold); color: #1c1200; padding: 1px 6px; border-radius: 4px; font-size: 11px;
+      white-space: nowrap; flex-shrink: 0;
     }
     .showcase-art {
       position: absolute; right: 6px; bottom: -8px; width: 155px; height: 155px;
@@ -196,6 +197,11 @@
     .setup-col {
       display: flex; flex-direction: column; padding: 14px 16px; min-height: 0;
     }
+    .setup-col > .showcase-card,
+    .setup-col > .sec-head,
+    .setup-col > .hero-grid,
+    .setup-col > .stage-grid,
+    .setup-col > #modeRow { flex-shrink: 0; }
     .sec-head {
       display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
     }
@@ -842,20 +848,30 @@
       transition: width 0.08s linear;
     }
 
-    .showcase-info { padding-right: 138px; }
-    @media (max-width: 1120px) {
-      .topbar { padding: 10px 14px; gap: 8px; flex-wrap: wrap; }
-      .topbar-title { font-size: 18px; }
-      .setup-body { padding: 0 14px 8px; gap: 12px; }
-      .setup-col { padding: 12px; }
-      .showcase-card { min-height: 108px; padding: 10px 12px; margin-bottom: 8px; }
-      .showcase-info { padding-right: 98px; }
+    @media (max-width: 1180px), (max-height: 780px) {
+      .topbar { padding: 8px 14px; gap: 8px; flex-wrap: wrap; }
+      .topbar-title { font-size: 17px; }
+      .setup-body { padding: 0 14px 6px; gap: 10px; }
+      .setup-col { padding: 10px 12px; }
+      .showcase-card { min-height: 92px; padding: 8px 12px; margin-bottom: 6px; }
+      .showcase-info { max-width: calc(100% - 94px); }
       .showcase-zh { font-size: 22px; }
-      .showcase-skill { font-size: 11px; padding: 3px 8px; }
-      .showcase-art { width: 106px; height: 106px; right: 4px; bottom: -4px; }
-      .hero-grid { gap: 6px; margin-bottom: 8px; }
-      .hero-bust { height: 46px; }
-      .hero-zh { font-size: 14px; }
+      .showcase-en { font-size: 13px; }
+      .showcase-role { font-size: 12px; margin-bottom: 2px; }
+      .showcase-quote { display: none; }
+      .showcase-skill { font-size: 11px; padding: 3px 7px; }
+      .showcase-art { width: 92px; height: 92px; right: 4px; bottom: -4px; }
+      .sec-head { margin-bottom: 5px; }
+      .sec-title { font-size: 14px; }
+      .hero-grid { gap: 5px; margin-bottom: 6px; }
+      .hero-card { padding: 3px 2px 4px; }
+      .hero-bust { height: 38px; }
+      .hero-zh { font-size: 13px; }
+      .stage-grid {
+        grid-template-columns: repeat(3, 1fr);
+        min-height: 148px; max-height: 195px; gap: 6px; margin-bottom: 6px;
+      }
+      .stage-card { padding: 6px 8px; }
       .duo-setup-grid {
         grid-template-columns: 1fr 32px 1fr; gap: 8px;
         padding: 0 14px 6px; overflow-y: auto;
@@ -888,6 +904,71 @@
     @media (hover: none) and (pointer: coarse) {
       .opt-key { display: none; }
       .opt-btn, .quiz-area.duo .opt-btn { padding: 8px 10px; }
+    }
+
+    /* ================= 英雄专属大招奥义特写画面 ================= */
+    .ult-scene {
+      position: absolute; inset: 0; z-index: 45; pointer-events: none; overflow: hidden;
+      background: radial-gradient(circle at center, var(--ult-c1, rgba(255,90,54,0.34)) 0%, rgba(4,7,22,0.88) 72%);
+      animation: ultSceneFade 0.92s ease-out forwards;
+    }
+    @keyframes ultSceneFade {
+      0% { opacity: 0; }
+      14% { opacity: 1; }
+      78% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .ult-speedlines {
+      position: absolute; inset: -30%; opacity: 0.45;
+      background: repeating-conic-gradient(from 0deg, transparent 0deg 6deg, var(--ult-c2, rgba(255,210,63,0.22)) 6deg 9deg);
+      animation: ultSpin 1.1s linear infinite;
+    }
+    @keyframes ultSpin { from { transform: rotate(0deg) scale(1.1); } to { transform: rotate(45deg) scale(1.1); } }
+    .ult-banner {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      display: flex; align-items: center; gap: 14px;
+      padding: 10px 26px 10px 18px; border-radius: 16px;
+      background: linear-gradient(90deg, rgba(8,12,34,0.94), var(--ult-c1, rgba(255,90,54,0.65)), rgba(8,12,34,0.94));
+      border-top: 2px solid var(--ult-c2, #ffd23f);
+      border-bottom: 2px solid var(--ult-c2, #ffd23f);
+      box-shadow: 0 0 40px var(--ult-c2, rgba(255,210,63,0.6));
+      animation: ultBannerPop 0.9s cubic-bezier(.18,.89,.32,1.28) forwards;
+    }
+    .ult-banner.right { flex-direction: row-reverse; padding: 10px 18px 10px 26px; }
+    @keyframes ultBannerPop {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.65) skewX(-8deg); }
+      20% { opacity: 1; transform: translate(-50%, -50%) scale(1.06) skewX(-6deg); }
+      75% { opacity: 1; transform: translate(-50%, -50%) scale(1) skewX(-6deg); }
+      100% { opacity: 0; transform: translate(-50%, -54%) scale(1.08) skewX(-6deg); }
+    }
+    .ult-portrait {
+      width: 78px; height: 92px; object-fit: contain;
+      filter: drop-shadow(0 0 16px var(--ult-c2, #ffd23f));
+    }
+    .ult-text-box { text-align: left; }
+    .ult-banner.right .ult-text-box { text-align: right; }
+    .ult-sub {
+      font-size: 11px; font-weight: 900; letter-spacing: 2px;
+      color: var(--ult-c2, #ffd23f); text-transform: uppercase;
+    }
+    .ult-title {
+      font-size: 30px; font-weight: 900; font-style: italic; color: #fff;
+      text-shadow: 0 0 18px var(--ult-c2, #ffd23f), 0 3px 0 rgba(0,0,0,0.85);
+      white-space: nowrap;
+    }
+    .ult-svg-fx {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      animation: ultFxZoom 0.88s ease-out forwards;
+    }
+    @keyframes ultFxZoom {
+      0% { transform: scale(0.7); opacity: 0; }
+      25% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1.16); opacity: 0.25; }
+    }
+    @media (max-width: 1120px) {
+      .ult-banner { padding: 7px 16px; gap: 10px; }
+      .ult-portrait { width: 56px; height: 68px; }
+      .ult-title { font-size: 22px; }
     }
   </style>
 </head>
@@ -1442,7 +1523,98 @@
         activeCleanup = fn(params) || null;
       }
 
+      function getUltSvgByType(skillType, c1, c2) {
+        switch (skillType) {
+          case "burn":
+            return `<svg class="ult-svg-fx" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice">
+              <circle cx="400" cy="150" r="120" fill="none" stroke="${c2}" stroke-width="6" stroke-dasharray="28 16"/>
+              <circle cx="400" cy="150" r="85" fill="${c1}" opacity="0.28"/>
+              <path d="M120 220 Q280 80 400 150 T680 80" fill="none" stroke="${c2}" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+              <path d="M100 100 Q260 220 400 150 T700 220" fill="none" stroke="${c1}" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+              <circle cx="240" cy="95" r="10" fill="#fff2a6"/><circle cx="560" cy="210" r="12" fill="#ff8f3f"/>
+              <circle cx="620" cy="80" r="8" fill="#ffd23f"/><circle cx="180" cy="215" r="9" fill="#ff5a36"/>
+            </svg>`;
+          case "freeze":
+            return `<svg class="ult-svg-fx" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice">
+              <g stroke="#b8f4ff" stroke-width="4" opacity="0.85">
+                <line x1="400" y1="30" x2="400" y2="270"/><line x1="296" y1="90" x2="504" y2="210"/><line x1="296" y1="210" x2="504" y2="90"/>
+                <circle cx="400" cy="150" r="95" fill="none" stroke-dasharray="14 10"/>
+              </g>
+              <polygon points="80,70 280,120 120,145" fill="#70e4ff" opacity="0.7"/>
+              <polygon points="720,85 520,135 680,165" fill="#b8f4ff" opacity="0.7"/>
+              <polygon points="150,245 330,175 180,200" fill="#2fc8ff" opacity="0.75"/>
+              <polygon points="650,245 470,175 620,200" fill="#70e4ff" opacity="0.75"/>
+            </svg>`;
+          case "crit":
+            return `<svg class="ult-svg-fx" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice">
+              <polyline points="220,0 185,115 245,120 190,295" fill="none" stroke="#fff7a8" stroke-width="8" stroke-linejoin="round"/>
+              <polyline points="410,0 375,105 435,115 390,300" fill="none" stroke="#ffd23f" stroke-width="11" stroke-linejoin="round"/>
+              <polyline points="595,0 560,125 615,130 570,295" fill="none" stroke="#8aeaff" stroke-width="8" stroke-linejoin="round"/>
+              <circle cx="400" cy="150" r="110" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="18 12" opacity="0.7"/>
+            </svg>`;
+          case "shield":
+            return `<svg class="ult-svg-fx" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice">
+              <polygon points="400,25 510,85 510,205 400,275 290,205 290,85" fill="${c1}" fill-opacity="0.22" stroke="${c2}" stroke-width="6"/>
+              <polygon points="400,55 480,100 480,190 400,245 320,190 320,100" fill="none" stroke="#b8f1ff" stroke-width="3" stroke-dasharray="12 8"/>
+              <rect x="90" y="138" width="160" height="24" rx="12" fill="${c2}" opacity="0.45"/>
+              <rect x="550" y="138" width="160" height="24" rx="12" fill="${c2}" opacity="0.45"/>
+            </svg>`;
+          case "heal":
+            return `<svg class="ult-svg-fx" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice">
+              <circle cx="400" cy="150" r="115" fill="none" stroke="#8bffb8" stroke-width="5" stroke-dasharray="20 10"/>
+              <path d="M120 150 L310 150 M490 150 L680 150" stroke="#8bffb8" stroke-width="6" stroke-linecap="round"/>
+              <polygon points="310,138 345,150 310,162" fill="#8bffb8"/><polygon points="490,138 455,150 490,162" fill="#8bffb8"/>
+              <circle cx="240" cy="80" r="12" fill="#3ddc84" opacity="0.8"/><circle cx="560" cy="220" r="14" fill="#8bffb8" opacity="0.8"/>
+              <circle cx="580" cy="75" r="10" fill="#a8ffcb" opacity="0.8"/><circle cx="220" cy="225" r="10" fill="#3ddc84" opacity="0.8"/>
+            </svg>`;
+          case "vamp":
+            return `<svg class="ult-svg-fx" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice">
+              <path d="M90 230 Q400 20 710 230 Q400 105 90 230 Z" fill="${c2}" opacity="0.55"/>
+              <path d="M130 70 Q400 280 670 70" fill="none" stroke="#ff5e8a" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+              <circle cx="400" cy="150" r="95" fill="none" stroke="#62f2ff" stroke-width="4" stroke-dasharray="16 12"/>
+            </svg>`;
+          case "ward":
+            return `<svg class="ult-svg-fx" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice">
+              <circle cx="400" cy="150" r="122" fill="none" stroke="${c2}" stroke-width="4"/>
+              <polygon points="400,32 432,120 522,120 448,174 476,260 400,208 324,260 352,174 278,120 368,120" fill="${c1}" fill-opacity="0.28" stroke="${c2}" stroke-width="3"/>
+              <line x1="120" y1="40" x2="250" y2="140" stroke="#ffe58f" stroke-width="5" stroke-linecap="round"/>
+              <line x1="680" y1="40" x2="550" y2="140" stroke="#ffe58f" stroke-width="5" stroke-linecap="round"/>
+            </svg>`;
+          case "paladin":
+          default:
+            return `<svg class="ult-svg-fx" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice">
+              <path d="M400 150 L140 50 L210 150 L140 250 Z" fill="${c2}" opacity="0.45"/>
+              <path d="M400 150 L660 50 L590 150 L660 250 Z" fill="${c2}" opacity="0.45"/>
+              <circle cx="400" cy="150" r="108" fill="none" stroke="#fff3b0" stroke-width="6"/>
+              <line x1="400" y1="15" x2="400" y2="285" stroke="#fff3b0" stroke-width="8" opacity="0.7"/>
+            </svg>`;
+        }
+      }
+
+      function launchUltimateScene(stageEl, isLeftAttacker, heroObj) {
+        const old = stageEl.querySelector(".ult-scene");
+        if (old) old.remove();
+        const scene = document.createElement("div");
+        scene.className = "ult-scene";
+        scene.style.setProperty("--ult-c1", heroObj.color);
+        scene.style.setProperty("--ult-c2", heroObj.glow);
+        scene.innerHTML = `
+          <div class="ult-speedlines"></div>
+          ${getUltSvgByType(heroObj.skillType, heroObj.color, heroObj.glow)}
+          <div class="ult-banner ${isLeftAttacker ? "" : "right"}">
+            <img class="ult-portrait" src="${heroObj.idle}" alt="${heroObj.nameZh}" />
+            <div class="ult-text-box">
+              <div class="ult-sub">${heroObj.nameZh} ${heroObj.nameEn} · ULTIMATE</div>
+              <div class="ult-title">【${heroObj.superName}】</div>
+            </div>
+          </div>
+        `;
+        stageEl.appendChild(scene);
+        setTimeout(() => { if (scene.parentNode) scene.remove(); }, 920);
+      }
+
       function launchSkillVFX(stageEl, isLeftAttacker, heroObj, dmgText, isUlt) {
+        if (isUlt) launchUltimateScene(stageEl, isLeftAttacker, heroObj);
         // 1. 招式名称横幅
         const callout = document.createElement("div");
         callout.className = "skill-callout";
@@ -2619,9 +2791,9 @@
 
           const aiLabels = {
             human: "P2 · 玩家二（键位 J K L ;）",
-            normal: "P2 · 🤖 电脑（普通难度）",
-            super: "P2 · 🤖 电脑（超强难度）",
-            hell: "P2 · 🤖 电脑（地狱难度）"
+            normal: "P2 · 🤖 学渣",
+            super: "P2 · 🤖 课代表",
+            hell: "P2 · 🔥 学霸"
           };
           function updateHeroes() {
             renderShowcaseCard(showP1, hero1, "P1 · 玩家一（键位 A S D F）");
@@ -2639,9 +2811,9 @@
           const aiRow = root.querySelector("#aiRow");
           const aiOpts = [
             { val: "human", lbl: "👥 真人对战" },
-            { val: "normal", lbl: "🤖 普通电脑" },
-            { val: "super", lbl: "🤖 超强电脑" },
-            { val: "hell", lbl: "🔥 地狱电脑" }
+            { val: "normal", lbl: "🤖 学渣" },
+            { val: "super", lbl: "🤖 课代表" },
+            { val: "hell", lbl: "🔥 学霸" }
           ];
           function renderAiOpts() {
             aiRow.innerHTML = `<span style="font-size:13px;font-weight:900;color:var(--p2-glow)">对手：</span>`;
@@ -2693,11 +2865,11 @@
           const aiLevel = params.aiLevel || "human";
           const isAi = aiLevel !== "human";
           const AI_CFG = {
-            normal: { label: "🤖 电脑·普通", minMs: 3600, maxMs: 5400, acc: 0.78 },
-            super:  { label: "🤖 电脑·超强", minMs: 2200, maxMs: 3400, acc: 0.90 },
-            hell:   { label: "🔥 电脑·地狱", minMs: 1150, maxMs: 2050, acc: 0.97 }
+            normal: { label: "🤖 学渣", minMs: 3600, maxMs: 5400, acc: 0.75 },
+            super:  { label: "🤖 课代表", minMs: 2400, maxMs: 3600, acc: 0.92 },
+            hell:   { label: "🔥 学霸", minMs: 1150, maxMs: 2050, acc: 0.97 }
           };
-          const p2Title = isAi ? AI_CFG[aiLevel].label : "玩家二";
+          const p2Title = isAi ? (AI_CFG[aiLevel] || AI_CFG.normal).label : "玩家二";
           const maxHp = 2000;
           const qLimitMs = 10000;
           const pState = {
@@ -2897,7 +3069,7 @@
             }
             if (side === "p2" && isAi) {
               clearTimeout(aiTimer);
-              const cfg = AI_CFG[aiLevel];
+              const cfg = AI_CFG[aiLevel] || AI_CFG.normal;
               const delay = cfg.minMs + Math.random() * (cfg.maxMs - cfg.minMs);
               aiTimer = setTimeout(() => {
                 if (ended || s.locked || !s.q) return;
