@@ -1,9 +1,9 @@
 {
-  "id": "./word-arena-v9.html",
+  "id": "./",
   "name": "单词争霸 WORD ARENA",
   "short_name": "单词争霸",
   "description": "中小学英语单词对战与闯关游戏",
-  "start_url": "./word-arena-v9.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
