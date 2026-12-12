@@ -1,5 +1,5 @@
-const CACHE_NAME = "word-arena-pwa-v1";
-const PRECACHE = ["./word-arena-v9.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
+const CACHE_NAME = "word-arena-pwa-v2";
+const PRECACHE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
