@@ -970,6 +970,184 @@
       .ult-portrait { width: 56px; height: 68px; }
       .ult-title { font-size: 22px; }
     }
+
+    .btn-purple {
+      color: #fff;
+      background: linear-gradient(180deg, #e07cff 0%, #9b4dff 50%, #651fff 100%);
+      box-shadow: 0 4px 0 #3a0ca3, 0 0 24px rgba(176, 94, 255, 0.38);
+    }
+
+    /* 单词消消乐模式 */
+    .match-setup-wrap {
+      flex: 1; min-height: 0; overflow-y: auto;
+      display: flex; align-items: center; justify-content: center; padding: 12px 24px 24px;
+    }
+    .match-setup-card {
+      width: 100%; max-width: 760px; padding: 22px 26px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .match-opt-row {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .match-opt-lbl {
+      min-width: 78px; font-size: 14px; font-weight: 900; color: var(--gold);
+    }
+    .match-tip-box {
+      padding: 10px 14px; border-radius: 10px;
+      background: rgba(155, 77, 255, 0.14); border: 1px solid rgba(224, 124, 255, 0.32);
+      font-size: 13px; color: #e8dcff; line-height: 1.55;
+    }
+    .match-wrap {
+      flex: 1; min-height: 0; display: flex; flex-direction: column;
+      touch-action: manipulation; user-select: none; -webkit-user-select: none;
+    }
+    .match-timer {
+      padding: 6px 18px; border-radius: 999px; font-size: 20px; font-weight: 900;
+      background: rgba(12, 18, 48, 0.85); border: 2px solid var(--gold); color: var(--gold);
+      box-shadow: 0 0 16px rgba(255, 210, 63, 0.25);
+    }
+    .match-timer.urgent {
+      border-color: var(--bad); color: #ff8ca0;
+      animation: timerPulse 0.6s ease-in-out infinite alternate;
+    }
+    @keyframes timerPulse { from { transform: scale(1); } to { transform: scale(1.07); } }
+    .match-arena {
+      flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr;
+      gap: 14px; padding: 6px 18px 16px; position: relative;
+    }
+    .match-arena.solo {
+      grid-template-columns: 1fr; max-width: 820px; width: 100%; margin: 0 auto;
+    }
+    .match-side {
+      display: flex; flex-direction: column; min-height: 0; padding: 12px 14px;
+      border-radius: 16px; position: relative; overflow: hidden;
+    }
+    .match-side.p1 {
+      border: 2px solid rgba(47, 200, 255, 0.52);
+      background: radial-gradient(circle at 50% 0%, rgba(47, 200, 255, 0.14), rgba(10, 16, 44, 0.90) 65%);
+    }
+    .match-side.p2 {
+      border: 2px solid rgba(255, 130, 70, 0.52);
+      background: radial-gradient(circle at 50% 0%, rgba(255, 130, 70, 0.14), rgba(10, 16, 44, 0.90) 65%);
+    }
+    .match-side-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; flex-shrink: 0; flex-wrap: wrap;
+    }
+    .match-player-tag {
+      font-size: 16px; font-weight: 900; padding: 4px 12px; border-radius: 999px;
+    }
+    .match-side.p1 .match-player-tag { background: rgba(47, 200, 255, 0.22); color: #7be3ff; border: 1px solid rgba(47, 200, 255, 0.5); }
+    .match-side.p2 .match-player-tag { background: rgba(255, 130, 70, 0.22); color: #ffb38a; border: 1px solid rgba(255, 130, 70, 0.5); }
+    .match-stats {
+      display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; color: #dbe3ff;
+    }
+    .match-score-num { font-size: 22px; font-weight: 900; color: var(--gold); }
+    .match-combo-pill {
+      padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 900;
+      background: rgba(255, 210, 63, 0.2); color: var(--gold); border: 1px solid rgba(255, 210, 63, 0.45);
+      opacity: 0; transition: opacity 0.15s;
+    }
+    .match-combo-pill.show { opacity: 1; }
+    .match-grid {
+      flex: 1; min-height: 0; display: grid; gap: 9px;
+      grid-template-columns: repeat(3, 1fr);
+      align-content: stretch;
+    }
+    .match-grid.cols4 { grid-template-columns: repeat(4, 1fr); }
+    .match-grid.cols5 { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .match-grid.cols6 { grid-template-columns: repeat(6, 1fr); gap: 7px; }
+    .match-grid.cols7 { grid-template-columns: repeat(7, 1fr); gap: 7px; }
+    .match-grid.cols6 .match-card, .match-grid.cols7 .match-card {
+      font-size: clamp(12px, 1.2vw, 16px); padding: 6px 4px;
+    }
+    .match-arena.solo { max-width: 1080px; }
+    .match-stage-pill {
+      padding: 5px 14px; border-radius: 999px; font-size: 14px; font-weight: 900;
+      background: rgba(155, 77, 255, 0.22); border: 1.5px solid rgba(224, 124, 255, 0.5); color: #f0c8ff;
+    }
+    .match-reward-box {
+      margin: 4px 0 14px; padding: 14px 18px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255, 210, 63, 0.22), rgba(255, 159, 28, 0.14));
+      border: 2px solid var(--gold); box-shadow: 0 0 26px rgba(255, 210, 63, 0.35);
+      color: #fff8d6; font-size: 15px; font-weight: 800; line-height: 1.6;
+    }
+    .match-card {
+      position: relative; border-radius: 12px; padding: 8px 6px;
+      border: 2px solid rgba(255,255,255,0.16);
+      color: #fff; font-weight: 800; font-size: clamp(13px, 1.45vw, 19px); line-height: 1.25;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      word-break: break-word; cursor: pointer;
+      touch-action: manipulation; user-select: none; -webkit-user-select: none;
+      transition: transform 0.1s ease, border-color 0.12s ease, box-shadow 0.12s ease, opacity 0.22s ease;
+    }
+    /* P1 蓝方卡片独立蓝青色系 */
+    .match-side.p1 .match-card.is-en {
+      border-color: rgba(47, 200, 255, 0.42);
+      background: linear-gradient(160deg, rgba(24, 144, 255, 0.34), rgba(10, 28, 68, 0.94));
+    }
+    .match-side.p1 .match-card.is-zh {
+      border-color: rgba(56, 232, 210, 0.38);
+      background: linear-gradient(160deg, rgba(0, 196, 204, 0.24), rgba(10, 34, 62, 0.94));
+    }
+    .match-side.p1 .match-card.is-en .match-card-badge { color: #7be3ff; }
+    .match-side.p1 .match-card.is-zh .match-card-badge { color: #6ef7e4; }
+    /* P2 红方卡片独立橙红色系 */
+    .match-side.p2 .match-card.is-en {
+      border-color: rgba(255, 94, 72, 0.48);
+      background: linear-gradient(160deg, rgba(255, 78, 64, 0.34), rgba(58, 16, 26, 0.94));
+    }
+    .match-side.p2 .match-card.is-zh {
+      border-color: rgba(255, 184, 64, 0.42);
+      background: linear-gradient(160deg, rgba(255, 159, 28, 0.26), rgba(56, 24, 14, 0.94));
+    }
+    .match-side.p2 .match-card.is-en .match-card-badge { color: #ff9e8e; }
+    .match-side.p2 .match-card.is-zh .match-card-badge { color: #ffd479; }
+    .match-card-badge {
+      position: absolute; top: 4px; left: 6px; font-size: 10px; font-weight: 900;
+      opacity: 0.78; letter-spacing: 0.5px; pointer-events: none;
+    }
+    @media (max-width: 900px) {
+      .match-grid.cols5, .match-grid.cols6, .match-grid.cols7 { grid-template-columns: repeat(4, 1fr); }
+    }
+    .match-card.selected {
+      transform: scale(1.04);
+      border-color: #fff;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.55), inset 0 0 12px rgba(255, 255, 255, 0.2);
+    }
+    .match-side.p1 .match-card.selected {
+      border-color: #5ce6ff;
+      box-shadow: 0 0 18px rgba(47, 200, 255, 0.72), inset 0 0 12px rgba(47, 200, 255, 0.28);
+    }
+    .match-side.p2 .match-card.selected {
+      border-color: #ff9f1c;
+      box-shadow: 0 0 18px rgba(255, 159, 28, 0.72), inset 0 0 12px rgba(255, 159, 28, 0.28);
+    }
+    .match-card.wrong {
+      border-color: var(--bad) !important;
+      background: rgba(255, 77, 109, 0.38) !important;
+      animation: matchShake 0.28s ease;
+    }
+    .match-card.matched {
+      border-color: var(--good) !important;
+      background: rgba(61, 220, 132, 0.45) !important;
+      opacity: 0; transform: scale(0.72); pointer-events: none;
+    }
+    @keyframes matchShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .match-clear-banner {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      pointer-events: none; z-index: 6; font-size: 28px; font-weight: 900; color: var(--gold);
+      text-shadow: 0 4px 16px rgba(0,0,0,0.85);
+      opacity: 0; transform: scale(0.8); transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .match-clear-banner.show { opacity: 1; transform: scale(1.05); }
+    @media (max-width: 740px) {
+      .match-arena { grid-template-columns: 1fr; overflow-y: auto; }
+    }
   </style>
 </head>
 <body>
@@ -1832,6 +2010,7 @@
             <div class="home-btns">
               <button class="btn btn-blue" id="btnSolo">🏆 单人闯关</button>
               <button class="btn btn-gold" id="btnDuo">⚔️ 双人对战</button>
+              <button class="btn btn-purple" id="btnMatch">🧩 单词消消乐</button>
             </div>
             <div class="home-sub-actions">
               <button class="btn btn-ghost btn-sm" id="btnLists">📚 词表管理（小学+高中全7册）</button>
@@ -1843,6 +2022,7 @@
           root.appendChild(wrap);
           wrap.querySelector("#btnSolo").onclick = () => { sfx.tap(); go("soloSetup"); };
           wrap.querySelector("#btnDuo").onclick = () => { sfx.tap(); go("duoSetup"); };
+          wrap.querySelector("#btnMatch").onclick = () => { sfx.tap(); go("matchSetup"); };
           wrap.querySelector("#btnLists").onclick = () => { sfx.tap(); go("lists"); };
           const btnInstall = wrap.querySelector("#btnInstall");
           if (btnInstall && window.__pwaPrompt) {
@@ -3227,6 +3407,557 @@
             </div>
           `;
           root.querySelector("#btnAgain").onclick = () => { sfx.tap(); go("duoBattle", { list: r.list, mode: getSettings().mode, hero1: r.hero1, hero2: r.hero2, aiLevel: r.aiLevel || "human" }); };
+          root.querySelector("#btnHome").onclick = () => { sfx.tap(); go("home"); };
+        },
+
+
+        // ---------- 单词消消乐设置页 ----------
+        matchSetup() {
+          const lists = getAllLists(true);
+          const st = getSettings();
+          let selListId = lists.some(x => x.id === st.lastListId) ? st.lastListId : lists[0].id;
+          let players = st.matchPlayers || 2;
+          let pairCount = st.matchPairs || 6;
+          let duration = st.matchDur || 60;
+          let speakEn = !!st.matchSpeak;
+
+          root.innerHTML = `
+            <div class="topbar">
+              <button class="btn btn-ghost btn-sm" id="btnBack">← 返回</button>
+              <div class="topbar-title">单词消消乐 · 配对大挑战</div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <button class="chip" id="btnOnlyImport" title="直接使用所有导入的词汇（不分单元）">📥 仅导入词汇</button>
+                <div class="custom-drop" id="unitDropWrap">
+                  <button type="button" class="custom-drop-btn" id="unitDropBtn"></button>
+                  <div class="custom-drop-menu" id="unitDropMenu"></div>
+                </div>
+              </div>
+            </div>
+            <div class="match-setup-wrap">
+              <div class="panel match-setup-card">
+                <div class="match-opt-row" id="mPlayerRow"></div>
+                <div class="match-opt-row" id="mPairRow"></div>
+                <div class="match-opt-row" id="mDurRow"></div>
+                <div class="match-opt-row" id="mSpeakRow"></div>
+                <div class="match-tip-box" id="mTipBox"></div>
+                <div style="display:flex;justify-content:flex-end;margin-top:4px">
+                  <button class="btn btn-purple" id="btnStartMatch" style="min-width:220px;font-size:20px">🧩 开始消消乐</button>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const unitDropBtn = root.querySelector("#unitDropBtn");
+          const unitDropMenu = root.querySelector("#unitDropMenu");
+          const btnOnlyImport = root.querySelector("#btnOnlyImport");
+          const initItem = lists.find(x => x.id === selListId) || lists[0];
+          let mGrade = initItem.grade || "全部";
+          let mBook = initItem.book || "全部";
+
+          function syncUnitDropdown() {
+            const curItem = lists.find(x => x.id === selListId) || lists[0];
+            unitDropBtn.innerHTML = `<span>${curItem.name}（${curItem.words.length}词）</span><span style="font-size:11px;opacity:.75">▼</span>`;
+            btnOnlyImport.classList.toggle("on", selListId === "__all_custom__");
+            unitDropMenu.innerHTML = "";
+            unitDropMenu.style.minWidth = "340px";
+
+            const fBox = document.createElement("div");
+            fBox.style.cssText = "padding:6px 6px 8px;border-bottom:1px solid rgba(255,255,255,0.14);margin-bottom:6px;";
+            fBox.onclick = (ev) => ev.stopPropagation();
+
+            const gRow = document.createElement("div");
+            gRow.className = "filter-row";
+            gRow.style.marginBottom = "6px";
+            const grades = ["全部"];
+            lists.forEach(x => { if (x.grade && !grades.includes(x.grade)) grades.push(x.grade); });
+            if (!grades.includes(mGrade)) mGrade = "全部";
+            grades.forEach(g => {
+              const ch = document.createElement("div");
+              ch.className = "chip chip-xs" + (mGrade === g ? " on" : "");
+              ch.textContent = g;
+              ch.onclick = () => { sfx.tap(); mGrade = g; mBook = "全部"; syncUnitDropdown(); };
+              gRow.appendChild(ch);
+            });
+            fBox.appendChild(gRow);
+
+            const bRow = document.createElement("div");
+            bRow.className = "filter-row";
+            bRow.style.marginBottom = "0";
+            const books = ["全部"];
+            lists.filter(x => mGrade === "全部" || x.grade === mGrade)
+                 .forEach(x => { if (x.book && !books.includes(x.book)) books.push(x.book); });
+            if (!books.includes(mBook)) mBook = "全部";
+            books.forEach(b => {
+              const ch = document.createElement("div");
+              ch.className = "chip chip-xs" + (mBook === b ? " on" : "");
+              ch.textContent = b;
+              ch.onclick = () => {
+                sfx.tap(); mBook = b;
+                if (b !== "全部") {
+                  const whole = lists.find(x => x.id === "__book__" + b);
+                  if (whole) {
+                    selListId = whole.id;
+                    updateSettings({ lastListId: selListId });
+                  }
+                }
+                syncUnitDropdown();
+              };
+              bRow.appendChild(ch);
+            });
+            fBox.appendChild(bRow);
+            unitDropMenu.appendChild(fBox);
+
+            const filtered = lists.filter(x =>
+              (mGrade === "全部" || x.grade === mGrade) &&
+              (mBook === "全部" || x.book === mBook)
+            );
+            filtered.forEach(item => {
+              const row = document.createElement("div");
+              row.className = "custom-drop-item" + (item.id === selListId ? " on" : "");
+              row.innerHTML = `<span>${item.name}</span><span style="opacity:.7">${item.words.length}词</span>`;
+              row.onclick = (ev) => {
+                ev.stopPropagation();
+                sfx.tap();
+                selListId = item.id;
+                updateSettings({ lastListId: selListId });
+                unitDropMenu.classList.remove("open");
+                syncUnitDropdown();
+              };
+              unitDropMenu.appendChild(row);
+            });
+          }
+
+          unitDropBtn.onclick = (ev) => { ev.stopPropagation(); sfx.tap(); unitDropMenu.classList.toggle("open"); };
+          btnOnlyImport.onclick = () => {
+            sfx.tap();
+            const merged = lists.find(x => x.id === "__all_custom__");
+            if (!merged) { toast("暂无导入词汇，请先在词表管理中导入 JSON"); return; }
+            selListId = "__all_custom__";
+            updateSettings({ lastListId: selListId });
+            syncUnitDropdown();
+            toast(`已切换为全部导入词汇（共 ${merged.words.length} 词）`);
+          };
+          const closeMenu = () => unitDropMenu.classList.remove("open");
+          document.addEventListener("click", closeMenu);
+          syncUnitDropdown();
+
+          function renderChips(elId, title, opts, curVal, onPick) {
+            const box = root.querySelector(elId);
+            box.innerHTML = `<span class="match-opt-lbl">${title}</span>`;
+            opts.forEach(o => {
+              const ch = document.createElement("div");
+              ch.className = "chip" + (curVal === o.val ? " on" : "");
+              ch.textContent = o.lbl;
+              ch.onclick = () => { sfx.tap(); onPick(o.val); };
+              box.appendChild(ch);
+            });
+          }
+          function refreshOpts() {
+            renderChips("#mPlayerRow", "对战模式：", [
+              { val: 2, lbl: "👥 双人赛" },
+              { val: 1, lbl: "🧑 单人闯关" }
+            ], players, v => { players = v; updateSettings({ matchPlayers: v }); refreshOpts(); });
+            const pairRow = root.querySelector("#mPairRow");
+            const durRow = root.querySelector("#mDurRow");
+            if (players === 1) {
+              pairRow.innerHTML = `<span class="match-opt-lbl">闯关路线：</span><span style="font-size:13px;font-weight:800;color:#dbe3ff">第1关 6对 → 第2关 8对 → 第3关 10对 → 第4关 12对 → 第5关 14对</span>`;
+              durRow.innerHTML = `<span class="match-opt-lbl">单关限时：</span><span style="font-size:13px;font-weight:800;color:var(--gold)">每关 60 秒</span>`;
+              root.querySelector("#mTipBox").innerHTML = `💡 <b>单人闯关规则：</b>共 5 关，每关限时 <b>60 秒</b>。在倒计时结束前消完本关全部词组即可过关并刷新下一关`;
+            } else {
+              renderChips("#mPairRow", "每轮牌数：", [
+                { val: 6, lbl: "6 对（12张）" },
+                { val: 8, lbl: "8 对（16张）" }
+              ], pairCount, v => { pairCount = v; updateSettings({ matchPairs: v }); refreshOpts(); });
+              renderChips("#mDurRow", "比赛时长：", [
+                { val: 60, lbl: "⏱ 60 秒" },
+                { val: 90, lbl: "⏱ 90 秒" }
+              ], duration, v => { duration = v; updateSettings({ matchDur: v }); refreshOpts(); });
+              root.querySelector("#mTipBox").innerHTML = `💡 <b>双人左右赛：</b>左侧为<b>蓝方（P1）</b>，右侧为<b>红方（P2）</b>，卡片采用不同色系方便区分。点击英文卡与对应中文卡即可消除得分，整盘消完清盘 。`;
+            }
+            renderChips("#mSpeakRow", "点击读音：", [
+              { val: false, lbl: "🔇 静音（推荐课堂）" },
+              { val: true, lbl: "🔊 点英文卡朗读" }
+            ], speakEn, v => { speakEn = v; updateSettings({ matchSpeak: v }); refreshOpts(); });
+          }
+          refreshOpts();
+
+          root.querySelector("#btnBack").onclick = () => { sfx.tap(); go("home"); };
+          root.querySelector("#btnStartMatch").onclick = () => {
+            sfx.tap();
+            const item = lists.find(x => x.id === selListId);
+            const minReq = players === 1 ? 14 : pairCount;
+            if (!item || item.words.length < minReq) {
+              toast(`当前词表至少需要 ${minReq} 个不同单词`);
+              return;
+            }
+            go("matchBattle", { list: item, players, pairCount, duration, speakEn });
+          };
+          return () => document.removeEventListener("click", closeMenu);
+        },
+
+        // ---------- 单词消消乐对战页 ----------
+        matchBattle(params) {
+          const isDuo = params.players === 2;
+          const SOLO_STAGES = [6, 8, 10, 12, 14];
+          let soloStageIdx = 0;
+          let soloClearedPairsInStage = 0;
+          let stagePaused = false;
+          let totalSecUsed = 0;
+          const getCurPairs = () => isDuo ? (params.pairCount || 6) : SOLO_STAGES[soloStageIdx];
+          const duration = isDuo ? (params.duration || 60) : 60;
+          const speakEn = !!params.speakEn;
+          const words = params.list.words;
+          let ended = false;
+          let startAt = performance.now();
+
+          const sides = {
+            p1: { score: 0, cleared: 0, rounds: 0, combo: 0, maxCombo: 0, attempts: 0, hits: 0, selected: null, lockUntil: 0, lastKeys: [] }
+          };
+          if (isDuo) {
+            sides.p2 = { score: 0, cleared: 0, rounds: 0, combo: 0, maxCombo: 0, attempts: 0, hits: 0, selected: null, lockUntil: 0, lastKeys: [] };
+          }
+
+          root.innerHTML = `
+            <div class="match-wrap">
+              <div class="topbar">
+                <button class="btn btn-ghost btn-sm" id="btnQuit">← 退出</button>
+                <div style="display:flex;gap:10px;align-items:center">
+                  ${!isDuo ? `<span class="match-stage-pill" id="matchStageTag">第 1 / 5 关 · 6 对</span>` : ""}
+                  <div class="match-timer" id="matchTimer">⏱ ${duration}s</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <span style="font-size:13px;color:var(--text-dim);font-weight:800">${params.list.name}</span>
+                  <button class="btn btn-ghost btn-sm" id="btnMute">${getSettings().muted ? "🔇" : "🔊"}</button>
+                </div>
+              </div>
+              <div class="match-arena ${isDuo ? "" : "solo"}">
+                <div class="panel match-side p1" id="sideP1">
+                  <div class="match-side-head">
+                    <span class="match-player-tag">${isDuo ? "P1 蓝方" : "🧑 单人闯关"}</span>
+                    <div class="match-stats">
+                      <span class="match-combo-pill" id="comboP1">🔥 x2</span>
+                      <span>消除 <b id="clearedP1">0</b> 对</span>
+                      <span>得分 <b class="match-score-num" id="scoreP1">0</b></span>
+                    </div>
+                  </div>
+                  <div class="match-grid" id="gridP1"></div>
+                  <div class="match-clear-banner" id="bannerP1">✨ 清盘 +20！</div>
+                </div>
+                ${isDuo ? `
+                <div class="panel match-side p2" id="sideP2">
+                  <div class="match-side-head">
+                    <span class="match-player-tag">P2 红方</span>
+                    <div class="match-stats">
+                      <span class="match-combo-pill" id="comboP2">🔥 x2</span>
+                      <span>消除 <b id="clearedP2">0</b> 对</span>
+                      <span>得分 <b class="match-score-num" id="scoreP2">0</b></span>
+                    </div>
+                  </div>
+                  <div class="match-grid" id="gridP2"></div>
+                  <div class="match-clear-banner" id="bannerP2">✨ 清盘 +20！</div>
+                </div>` : ""}
+              </div>
+            </div>
+          `;
+
+          function shuffleArr(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              const t = a[i]; a[i] = a[j]; a[j] = t;
+            }
+            return a;
+          }
+
+          function pickRoundWords(sideKey, count) {
+            const s = sides[sideKey];
+            const statsMap = loadJSON(KEYS.WORD_STATS, {});
+            const now = Date.now();
+            const scored = words.map(w => {
+              const rec = statsMap[params.list.id + "::" + String(w.en || "").toLowerCase()];
+              const due = rec && rec.nextReviewAt && rec.nextReviewAt <= now ? 0 : (rec ? 2 : 1);
+              const repPenalty = s.lastKeys.includes(w.en) ? 3 : 0;
+              return { w, sortVal: due + repPenalty + Math.random() * 0.85 };
+            }).sort((a, b) => a.sortVal - b.sortVal);
+            const picked = scored.slice(0, count).map(x => x.w);
+            s.lastKeys = picked.map(x => x.en);
+            return picked;
+          }
+
+          function updateSideHud(sideKey) {
+            const suf = sideKey === "p1" ? "P1" : "P2";
+            const s = sides[sideKey];
+            root.querySelector("#score" + suf).textContent = s.score;
+            root.querySelector("#cleared" + suf).textContent = s.cleared;
+            const cEl = root.querySelector("#combo" + suf);
+            if (s.combo >= 2) {
+              cEl.textContent = "🔥 x" + s.combo;
+              cEl.classList.add("show");
+            } else {
+              cEl.classList.remove("show");
+            }
+          }
+
+          function getGridColsClass(pairs) {
+            if (pairs <= 6) return "";
+            if (pairs === 8) return "cols4";
+            if (pairs === 10) return "cols5";
+            if (pairs === 12) return "cols6";
+            return "cols7";
+          }
+
+          function dealBoard(sideKey) {
+            const suf = sideKey === "p1" ? "P1" : "P2";
+            const s = sides[sideKey];
+            const curPairs = getCurPairs();
+            s.selected = null;
+            if (!isDuo) {
+              soloClearedPairsInStage = 0;
+              const stTag = root.querySelector("#matchStageTag");
+              if (stTag) stTag.textContent = `第 ${soloStageIdx + 1} / 5 关 · ${curPairs} 对`;
+            }
+            const picked = pickRoundWords(sideKey, curPairs);
+            const cards = [];
+            picked.forEach((w, idx) => {
+              cards.push({ uid: sideKey + "-en-" + idx, pairId: idx, kind: "en", text: w.en, word: w, matched: false });
+              cards.push({ uid: sideKey + "-zh-" + idx, pairId: idx, kind: "zh", text: w.zh, word: w, matched: false });
+            });
+            const shuffled = shuffleArr(cards);
+            const grid = root.querySelector("#grid" + suf);
+            grid.className = ("match-grid " + getGridColsClass(curPairs)).trim();
+            grid.innerHTML = "";
+            shuffled.forEach(c => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "match-card " + (c.kind === "en" ? "is-en" : "is-zh");
+              btn.innerHTML = `<span class="match-card-badge">${c.kind === "en" ? "EN" : "释义"}</span><span>${c.text}</span>`;
+              c.el = btn;
+              btn.addEventListener("pointerdown", (ev) => {
+                ev.preventDefault();
+                onCardTap(sideKey, c);
+              });
+              grid.appendChild(btn);
+            });
+          }
+
+          function onCardTap(sideKey, card) {
+            if (ended || stagePaused || card.matched) return;
+            const s = sides[sideKey];
+            const now = performance.now();
+            if (now < s.lockUntil) return;
+
+            if (card.kind === "en" && speakEn) {
+              speakEnglish(card.word.en);
+            }
+
+            if (!s.selected) {
+              sfx.tap();
+              s.selected = card;
+              card.el.classList.add("selected");
+              return;
+            }
+            if (s.selected === card) {
+              sfx.tap();
+              card.el.classList.remove("selected");
+              s.selected = null;
+              return;
+            }
+            if (s.selected.kind === card.kind) {
+              sfx.tap();
+              s.selected.el.classList.remove("selected");
+              s.selected = card;
+              card.el.classList.add("selected");
+              return;
+            }
+
+            const first = s.selected;
+            s.selected = null;
+            s.attempts++;
+
+            if (first.pairId === card.pairId) {
+              first.matched = true;
+              card.matched = true;
+              first.el.classList.remove("selected");
+              first.el.classList.add("matched");
+              card.el.classList.add("matched");
+              s.hits++;
+              s.cleared++;
+              s.combo++;
+              if (s.combo > s.maxCombo) s.maxCombo = s.combo;
+              const pts = 10 + Math.min(s.combo - 1, 5) * 3;
+              s.score += pts;
+              recordWordOutcome(params.list.id, card.word.en, false);
+              sfx.ok();
+              updateSideHud(sideKey);
+
+              const curPairs = getCurPairs();
+              if (isDuo) {
+                if (s.cleared % curPairs === 0) {
+                  s.rounds++;
+                  s.score += 20;
+                  sfx.heal();
+                  updateSideHud(sideKey);
+                  const suf = sideKey === "p1" ? "P1" : "P2";
+                  const banner = root.querySelector("#banner" + suf);
+                  banner.classList.add("show");
+                  setTimeout(() => {
+                    if (banner) banner.classList.remove("show");
+                    if (!ended) dealBoard(sideKey);
+                  }, 380);
+                }
+              } else {
+                soloClearedPairsInStage++;
+                if (soloClearedPairsInStage >= curPairs) {
+                  stagePaused = true;
+                  const usedInStage = Math.min(duration, (performance.now() - startAt) / 1000);
+                  totalSecUsed += usedInStage;
+                  s.rounds++;
+                  const stageBonus = 20 * (soloStageIdx + 1);
+                  s.score += stageBonus;
+                  const banner = root.querySelector("#bannerP1");
+                  if (soloStageIdx < SOLO_STAGES.length - 1) {
+                    sfx.heal();
+                    updateSideHud("p1");
+                    banner.textContent = `🎉 第 ${soloStageIdx + 1} 关过关！+${stageBonus} 分`;
+                    banner.classList.add("show");
+                    setTimeout(() => {
+                      if (banner) banner.classList.remove("show");
+                      if (ended) return;
+                      soloStageIdx++;
+                      stagePaused = false;
+                      startAt = performance.now();
+                      timerEl.textContent = `⏱ ${duration}s`;
+                      timerEl.classList.remove("urgent");
+                      dealBoard("p1");
+                    }, 900);
+                  } else {
+                    ended = true;
+                    clearInterval(tickId);
+                    s.score += 100;
+                    sfx.win();
+                    updateSideHud("p1");
+                    banner.textContent = "🏆 5 关全通关！奖励 +100 分！";
+                    banner.classList.add("show");
+                    setTimeout(() => {
+                      go("matchResult", {
+                        isDuo: false, list: params.list, pairCount: 14, duration, speakEn, sides,
+                        soloClearedAll: true, reachedStage: 5, totalSecUsed: Math.round(totalSecUsed)
+                      });
+                    }, 1050);
+                  }
+                }
+              }
+            } else {
+              s.combo = 0;
+              recordWordOutcome(params.list.id, first.word.en, true);
+              sfx.bad();
+              updateSideHud(sideKey);
+              first.el.classList.remove("selected");
+              first.el.classList.add("wrong");
+              card.el.classList.add("wrong");
+              s.lockUntil = now + 280;
+              setTimeout(() => {
+                if (first.el) first.el.classList.remove("wrong");
+                if (card.el) card.el.classList.remove("wrong");
+              }, 280);
+            }
+          }
+
+          dealBoard("p1");
+          if (isDuo) dealBoard("p2");
+
+          const timerEl = root.querySelector("#matchTimer");
+          const tickId = setInterval(() => {
+            if (ended || stagePaused) return;
+            const elapsedSec = (performance.now() - startAt) / 1000;
+            const rem = Math.max(0, Math.ceil(duration - elapsedSec));
+            timerEl.textContent = `⏱ ${rem}s`;
+            timerEl.classList.toggle("urgent", rem <= 10);
+            if (rem <= 0) {
+              ended = true;
+              clearInterval(tickId);
+              if (isDuo) sfx.win(); else sfx.bad();
+              go("matchResult", {
+                isDuo, list: params.list, pairCount: getCurPairs(), duration, speakEn, sides,
+                soloClearedAll: false, reachedStage: soloStageIdx + 1, totalSecUsed: Math.round(totalSecUsed + duration)
+              });
+            }
+          }, 150);
+
+          root.querySelector("#btnQuit").onclick = () => { ended = true; clearInterval(tickId); sfx.tap(); go("matchSetup"); };
+          root.querySelector("#btnMute").onclick = (ev) => {
+            const nextMuted = !getSettings().muted;
+            updateSettings({ muted: nextMuted });
+            ev.target.textContent = nextMuted ? "🔇" : "🔊";
+            if (!nextMuted) sfx.tap();
+          };
+          return () => { ended = true; clearInterval(tickId); };
+        },
+
+        // ---------- 单词消消乐结算页 ----------
+        matchResult(r) {
+          const s1 = r.sides.p1;
+          const s2 = r.sides.p2;
+          let title = "🎉 消消乐挑战结束！";
+          let sub = `${r.list.name} · 限时 ${r.duration} 秒`;
+          if (r.isDuo) {
+            if (s1.score > s2.score) title = "🏆 P1 蓝方获胜！";
+            else if (s2.score > s1.score) title = "🏆 P2 红方获胜！";
+            else if (s1.cleared > s2.cleared) title = "🏆 P1 蓝方获胜！";
+            else if (s2.cleared > s1.cleared) title = "🏆 P2 红方获胜！";
+            else title = "🤝 势均力敌，平局！";
+          } else {
+            if (r.soloClearedAll) {
+              title = "🏆 恭喜！5 关全通关成功！";
+              sub = `${r.list.name} · 挑战 6→8→10→12→14 对全部完成 · 总用时 ${r.totalSecUsed || 0} 秒`;
+            } else {
+              title = `⏱ 时间到！止步第 ${r.reachedStage || 1} / 5 关`;
+              sub = `${r.list.name} · 已通过 ${s1.rounds} 关 · 再快一点就能通关啦！`;
+            }
+          }
+          const acc1 = s1.attempts ? Math.round((s1.hits / s1.attempts) * 100) : 100;
+          const acc2 = s2 && s2.attempts ? Math.round((s2.hits / s2.attempts) * 100) : 100;
+
+          root.innerHTML = `
+            <div class="result-wrap">
+              <div class="panel result-card">
+                <div class="result-title">${title}</div>
+                <div class="result-sub">${sub}</div>
+                ${!r.isDuo && r.soloClearedAll ? `
+                <div class="match-reward-box">
+                  🌟 <b>通关专属奖励：【消消乐大师勋章】</b><br>
+                  你成功征服了全部 5 关（共 50 对词组），获得全关制霸奖励 <b>+100 分</b>！
+                </div>` : ""}
+                <div class="stat-grid" style="grid-template-columns:${r.isDuo ? "1fr 1fr" : "repeat(4,1fr)"}">
+                  <div class="stat-box" style="border-color:rgba(47,200,255,0.45)">
+                    <div class="stat-val" style="color:#7be3ff">${s1.score} 分</div>
+                    <div class="stat-lbl">${r.isDuo ? "P1 蓝方" : "总得分"} · 消除 ${s1.cleared} 对 · ${r.isDuo ? "清盘 " + s1.rounds + " 轮" : "过关 " + s1.rounds + " / 5"}</div>
+                    <div class="stat-lbl">最高连击 ${s1.maxCombo} · 准确率 ${acc1}%</div>
+                  </div>
+                  ${r.isDuo ? `
+                  <div class="stat-box" style="border-color:rgba(255,130,70,0.45)">
+                    <div class="stat-val" style="color:#ffb38a">${s2.score} 分</div>
+                    <div class="stat-lbl">P2 红方 · 消除 ${s2.cleared} 对 · 清盘 ${s2.rounds} 轮</div>
+                    <div class="stat-lbl">最高连击 ${s2.maxCombo} · 准确率 ${acc2}%</div>
+                  </div>` : `
+                  <div class="stat-box"><div class="stat-val">${s1.cleared}</div><div class="stat-lbl">累计消除（对）</div></div>
+                  <div class="stat-box"><div class="stat-val">${s1.maxCombo}</div><div class="stat-lbl">最高连击</div></div>
+                  <div class="stat-box"><div class="stat-val">${acc1}%</div><div class="stat-lbl">配对准确率</div></div>
+                  `}
+                </div>
+                <div class="result-actions">
+                  <button class="btn btn-purple" id="btnAgain">🔄 再来一局</button>
+                  <button class="btn btn-ghost" id="btnBackSetup">⚙️ 调整设置</button>
+                  <button class="btn btn-ghost" id="btnHome">🏠 返回首页</button>
+                </div>
+              </div>
+            </div>
+          `;
+          root.querySelector("#btnAgain").onclick = () => {
+            sfx.tap();
+            go("matchBattle", { list: r.list, players: r.isDuo ? 2 : 1, pairCount: r.pairCount, duration: r.duration, speakEn: r.speakEn });
+          };
+          root.querySelector("#btnBackSetup").onclick = () => { sfx.tap(); go("matchSetup"); };
           root.querySelector("#btnHome").onclick = () => { sfx.tap(); go("home"); };
         },
 
